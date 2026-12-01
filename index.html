@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF‑8">
+    <meta name="viewport" content="width=device‑width, initial‑scale=1.0">
+    <title>SIMPEG V1.0 Kepegawaian Terpadu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>SIMPEG V1.0</h2>
+            <p>Kepegawaian Terpadu</p>
+            <h3>PILIH STUDI KASUS</h3>
+            <button onclick="pilihKasus('rental')" class="btn‑kasus" id="btn‑rental">Rental Kendaraan</button>
+            <button onclick="pilihKasus('hotel')" class="btn‑kasus aktif" id="btn‑hotel">Hotel</button>
+            <button onclick="pilihKasus('retail')" class="btn‑kasus" id="btn‑retail">Retail / Toko</button>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main">
+            <div class="header‑top">
+                <h1 id="judulKasus">Hotel</h1>
+                <div class="tombol‑atas">
+                    <button onclick="tambahData()" class="btn‑tambah">+ Tambah Data</button>
+                    <button onclick="exportCSV()" class="btn‑csv">Export CSV</button>
+                    <button onclick="resetData()" class="btn‑reset">Reset Default</button>
+                    <button class="btn‑keluar">Keluar</button>
+                </div>
+            </div>
+
+            <!-- KARTU STATISTIK -->
+            <div class="statistik">
+                <div class="card‑stat">
+                    <h2 id="totalPegawai">0</h2>
+                    <p>TOTAL PERSONIL</p>
+                </div>
+                <div class="card‑stat">
+                    <h2 id="totalAktif">0</h2>
+                    <p>STATUS AKTIF</p>
+                </div>
+                <div class="card‑stat">
+                    <h2 id="totalCuti">0</h2>
+                    <p>IZIN / CUTI</p>
+                </div>
+                <div class="card‑stat">
+                    <h2 id="rataKehadiran">0%</h2>
+                    <p>RATA‑RATA KEHADIRAN</p>
+                </div>
+            </div>
+
+            <!-- PENCARIAN & FILTER -->
+            <div class="filter">
+                <input type="text" id="cari" placeholder="Cari nama, ID, atau penugasan..." onkeyup="cariData()">
+                <select id="filterJabatan" onchange="cariData()">
+                    <option value="">Semua Peran</option>
+                </select>
+                <select id="filterStatus" onchange="cariData()">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Izin / Cuti">Izin / Cuti</option>
+                </select>
+            </div>
+
+            <!-- TABEL DATA PEGAWAI -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>NAMA LENGKAP</th>
+                        <th>PERAN</th>
+                        <th>BAGIAN</th>
+                        <th>KEHADIRAN</th>
+                        <th>STATUS</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelData">
+
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- MODAL FORM -->
+    <div id="modalForm" class="modal">
+        <div class="modal‑konten">
+            <span onclick="tutupModal()" class="tutup">&times;</span>
+            <h2 id="judulModal">Form Data Pegawai</h2>
+            <input type="hidden" id="idEdit">
+            <label>ID PEGAWAI</label>
+            <input type="text" id="inputId">
+            <label>NAMA LENGKAP</label>
+            <input type="text" id="inputNama">
+            <label>PERAN / JABATAN</label>
+            <input type="text" id="inputJabatan">
+            <label>BAGIAN / DIVISI</label>
+            <input type="text" id="inputBagian">
+            <label>KEHADIRAN (%)</label>
+            <input type="number" id="inputKehadiran">
+            <label>STATUS</label>
+            <select id="inputStatus">
+                <option value="Aktif">Aktif</option>
+                <option value="Izin / Cuti">Izin / Cuti</option>
+            </select>
+            <button onclick="simpanData()" class="btn‑simpan">SIMPAN</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
